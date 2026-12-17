@@ -318,8 +318,8 @@ export const DEFAULT_SETTINGS = {
 let driver = null;
 
 function sqliteLocateFile() {
-  const dir = path.dirname(require.resolve('sql.js/package.json'));
-  return (file) => path.join(dir, 'dist', file);
+  const dir = path.dirname(require.resolve('sql.js'));
+  return (file) => path.join(dir, file);
 }
 
 async function createSqliteDriver() {
