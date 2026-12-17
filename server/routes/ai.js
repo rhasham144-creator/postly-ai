@@ -19,6 +19,7 @@ const router = express.Router();
 router.use(requireAuth);
 
 const HEX_RE = /^#[0-9a-fA-F]{6}$/;
+const hexColor = z.string().regex(HEX_RE, 'Use a 6-digit hex color like #1a2b3c');
 const IMAGE_DATA_URL_RE = /^data:image\/(png|jpeg|jpg|webp|avif|svg\+xml);base64,[A-Za-z0-9+/=\s]+$/;
 const imageSource = z
   .string()
@@ -314,7 +315,7 @@ const posterSchema = z.object({
   headline: z.string().max(200).optional().default(''),
   cta: z.string().max(80).optional().default(''),
   colors: z
-    .object({ primary: HEX_RE.optional(), secondary: HEX_RE.optional(), accent: HEX_RE.optional(), background: HEX_RE.optional(), text: HEX_RE.optional() })
+    .object({ primary: hexColor.optional(), secondary: hexColor.optional(), accent: hexColor.optional(), background: hexColor.optional(), text: hexColor.optional() })
     .optional()
     .default({}),
   format: z.enum(POSTER_FORMATS).optional().default('square'),
