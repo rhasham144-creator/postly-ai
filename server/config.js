@@ -26,7 +26,9 @@ export const config = {
     apiKey: (env.RESEND_API_KEY || '').trim(),
     from: env.EMAIL_FROM || 'POSTLY AI <onboarding@resend.dev>',
   },
-  emailDevMode: env.EMAIL_DEV_MODE === 'true',
+  // When no email provider is configured, verification/reset links are returned in the API response
+  // (equivalent to delivery to the requester) unless EMAIL_DEV_MODE=false. Never used to fake payments.
+  emailDevMode: env.EMAIL_DEV_MODE === 'true' || (env.EMAIL_DEV_MODE !== 'false' && !env.RESEND_API_KEY),
   stripe: {
     secretKey: (env.STRIPE_SECRET_KEY || '').trim(),
     webhookSecret: (env.STRIPE_WEBHOOK_SECRET || '').trim(),
