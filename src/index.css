@@ -58,6 +58,18 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
+@keyframes typing {
+  from { width: 0; }
+  to { width: var(--typing-end, 100%); }
+}
+@keyframes barGrow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes floatSm {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(-10deg); }
+  50% { transform: translate(-50%, -50%) translateY(-8px) rotate(-8deg); }
+}
 
 html {
   color-scheme: dark;
